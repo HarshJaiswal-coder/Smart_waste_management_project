@@ -58,4 +58,4 @@ The purpose of this design is to provide a clear visual structure for the SmartW
 
 **Project:** SmartWaste  
 **Type:** Mini Project  
-**Design Preview:** `preview.html`
+**Design Preview:** `SmartWaste_Full_Design.html`
