@@ -38,7 +38,7 @@ The preview covers the following interfaces:
 
 ## How to View
 
-1. Download or open `preview.html`.
+1. Download or open `SmartWaste_Full_Design.html`.
 2. Open the file in a web browser.
 3. Explore the different interface designs.
 
