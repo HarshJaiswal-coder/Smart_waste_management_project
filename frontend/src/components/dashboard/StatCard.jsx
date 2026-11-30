@@ -18,7 +18,7 @@ export default function StatCard({ title, value, icon: Icon, color = 'primary', 
           {subtitle && <p className="text-xs text-gray-400 mt-1">{subtitle}</p>}
         </div>
         {Icon && (
-          <div className={`p-3 rounded-xl border ${colorMap[color] || colorMap.primary}`}>
+          <div className={`p-3  rounded-xl border ${colorMap[color] || colorMap.primary}`}>
             <Icon className="w-6 h-6" />
           </div>
         )}
