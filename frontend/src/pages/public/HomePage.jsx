@@ -203,7 +203,7 @@ export default function HomePage() {
             ].map((s) => {
               const Icon = s.icon
               return (
-                <div key={s.step} className="relative bg-slate-50 rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
+                <div key={s.step} className="relative bg-emerald-50 rounded-2xl p-6 border border-gray-100 hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <span className="text-3xl font-extrabold text-emerald-200">{s.step}</span>
