@@ -1,32 +1,37 @@
+
 const express = require('express');
 const router = express.Router();
+
 const {
   getMyPickups,
   getAgentPickups,
+  getAvailablePickups,
+  acceptPickup,
   getPickupById,
   updateStatus,
   updateWeight,
   uploadVerificationImages,
 } = require('../controllers/pickupController');
+
+// IMPORTANT: auth is exported directly, not as { auth }
 const auth = require('../middleware/auth');
-const { isCustomer, isAgent, isAdminOrAgent } = require('../middleware/roleCheck');
-const { uploadMultiple } = require('../middleware/upload');
+
+const { isAgent } = require('../middleware/roleCheck');
 
 // Customer routes
-router.get('/my', auth, isCustomer, getMyPickups);
-router.get('/my-pickups', auth, isCustomer, getMyPickups);
+router.get('/my-pickups', auth, getMyPickups);
 
 // Agent routes
-router.get('/agent', auth, isAgent, getAgentPickups);
 router.get('/agent-pickups', auth, isAgent, getAgentPickups);
 
-// Shared routes (admin or agent)
+// Specific routes before /:id
+router.get('/available', auth, isAgent, getAvailablePickups);
+router.post('/:id/accept', auth, isAgent, acceptPickup);
+
+// Common pickup routes
 router.get('/:id', auth, getPickupById);
-router.put('/:id/status', auth, isAdminOrAgent, updateStatus);
-router.patch('/:id/status', auth, isAdminOrAgent, updateStatus);
-router.put('/:id/weight', auth, isAdminOrAgent, updateWeight);
-router.patch('/:id/weight', auth, isAdminOrAgent, updateWeight);
-router.post('/:id/images', auth, isAdminOrAgent, uploadMultiple, uploadVerificationImages);
-router.post('/:id/verify-images', auth, isAdminOrAgent, uploadMultiple, uploadVerificationImages);
+router.patch('/:id/status', auth, updateStatus);
+router.patch('/:id/weight', auth, isAgent, updateWeight);
+router.post('/:id/images', auth, isAgent, uploadVerificationImages);
 
 module.exports = router;
