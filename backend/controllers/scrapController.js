@@ -1,3 +1,4 @@
+
 const ScrapCategory = require('../models/ScrapCategory');
 const ScrapListing = require('../models/ScrapListing');
 const PickupRequest = require('../models/PickupRequest');
@@ -19,9 +20,11 @@ const getCategories = async (req, res, next) => {
 const getCategoryById = async (req, res, next) => {
   try {
     const category = await ScrapCategory.findById(req.params.id);
+
     if (!category) {
       return errorResponse(res, 'Category not found', 404);
     }
+
     return successResponse(res, { category }, 'Category retrieved successfully');
   } catch (error) {
     next(error);
@@ -32,11 +35,24 @@ const getCategoryById = async (req, res, next) => {
 // @route   POST /api/scrap/listings
 const createListing = async (req, res, next) => {
   try {
-    const { items, pickupAddress, preferredDate, preferredTimeSlot, additionalNotes } = req.body;
+    const {
+      items,
+      pickupAddress,
+      preferredDate,
+      preferredTimeSlot,
+      additionalNotes
+    } = req.body;
 
     if (!items || !Array.isArray(items) || items.length === 0) {
       return errorResponse(res, 'At least one item is required', 400);
     }
+
+    // Condition-based price multipliers
+    const conditionMultiplier = {
+      good: 1,
+      fair: 0.8,
+      poor: 0.6
+    };
 
     // Calculate totals
     let totalEstimatedWeight = 0;
@@ -44,11 +60,18 @@ const createListing = async (req, res, next) => {
 
     for (const item of items) {
       const category = await ScrapCategory.findById(item.category);
+
       if (!category) {
         return errorResponse(res, `Category ${item.category} not found`, 404);
       }
-      totalEstimatedWeight += item.estimatedWeight;
-      totalEstimatedValue += item.estimatedWeight * category.pricePerKg;
+
+      const weight = Number(item.estimatedWeight) || 0;
+      const multiplier = conditionMultiplier[item.condition] ?? 1;
+
+      totalEstimatedWeight += weight;
+
+      totalEstimatedValue +=
+        weight * category.pricePerKg * multiplier;
     }
 
     const listing = await ScrapListing.create({
@@ -131,4 +154,10 @@ const getListingById = async (req, res, next) => {
   }
 };
 
-module.exports = { getCategories, getCategoryById, createListing, getMyListings, getListingById };
+module.exports = {
+  getCategories,
+  getCategoryById,
+  createListing,
+  getMyListings,
+  getListingById
+};
