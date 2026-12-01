@@ -93,7 +93,7 @@ export default function HomePage() {
               <div className="flex flex-wrap gap-4 pt-4">
                 <Link
                   to="/sell-scrap"
-                  className="inline-flex items-center gap-2 bg-emerald-400 text-emerald-950 font-bold px-7 py-3.5 rounded-xl shadow-lg hover:bg-emerald-300 transition-all duration-200 hover:scale-105"
+                  className="inline-flex items-center gap-2 bg-emerald-300 text-emerald-950 font-bold px-7 py-3.5 rounded-xl shadow-lg hover:bg-emerald-200 transition-all duration-200 hover:scale-105"
                 >
                   Sell Scrap Now
                   <ArrowRight className="w-5 h-5" />
